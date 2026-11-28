@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: garagedesk
+  datasource:
+    url: ${GARAGEDESK_DB_URL:jdbc:postgresql://localhost:5432/garagedesk}
+    username: ${GARAGEDESK_DB_USER:garagedesk}
+    password: ${GARAGEDESK_DB_PASSWORD:garagedesk}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+garagedesk:
+  jwt:
+    # Must be at least 32 bytes. Always set GARAGEDESK_JWT_SECRET outside local development.
+    secret: ${GARAGEDESK_JWT_SECRET:}
+    issuer: garagedesk
+    ttl: 8h
+  workshop:
+    zone: Europe/Madrid
+    bays: ${GARAGEDESK_BAYS:3}
+    opens-at: "08:00"
+    closes-at: "19:00"
+    vat-rate: 0.21
+    default-markup: 1.35
+  ai:
+    # "auto" uses Claude when ANTHROPIC_API_KEY is set and the rule-based parser otherwise.
+    provider: ${GARAGEDESK_AI_PROVIDER:auto}
+    model: ${GARAGEDESK_AI_MODEL:claude-opus-5-5}
+    api-key: ${ANTHROPIC_API_KEY:}
+  demo-data: ${GARAGEDESK_DEMO_DATA:false}
+  cors:
+    allowed-origins: ${GARAGEDESK_CORS_ORIGINS:http://localhost:4200}

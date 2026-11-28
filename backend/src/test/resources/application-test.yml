@@ -1,0 +1,11 @@
+garagedesk:
+  jwt:
+    secret: test-secret-for-integration-tests-only-0123456789
+  ai:
+    provider: rule-based
+  demo-data: false
+
+logging:
+  level:
+    org.testcontainers: WARN
+    com.github.dockerjava: WARN
