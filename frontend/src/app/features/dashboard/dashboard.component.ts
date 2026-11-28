@@ -25,7 +25,7 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
 
     @if (data(); as d) {
       <div class="grid kpis">
-        <div class="card kpi"><div class="label">Jobs on {{ d.scheduleDay === d.date ? 'today' : (d.scheduleDay | date: 'EEEE') }}</div><div class="value">{{ d.schedule.length }}</div></div>
+        <div class="card kpi"><div class="label">{{ d.scheduleDay === d.date ? 'Jobs today' : 'Jobs next opening day' }}</div><div class="value">{{ d.schedule.length }}</div></div>
         <div class="card kpi"><div class="label">In progress now</div><div class="value">{{ d.inProgress }} / {{ d.bays }} bays</div></div>
         <div class="card kpi"><div class="label">Revenue this month</div><div class="value">{{ d.revenueMonthToDate | currency: 'EUR' }}</div></div>
         <div class="card kpi">
@@ -52,7 +52,7 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
               @for (a of d.schedule; track a.id) {
                 <tr>
                   <td class="mono">{{ a.startsAt | date: 'HH:mm' }}–{{ a.endsAt | date: 'HH:mm' }}</td>
-                  <td><strong>{{ a.plate }}</strong> <span class="muted">{{ a.vehicle }}</span></td>
+                  <td><strong>{{ a.plate }}</strong>&nbsp; <span class="muted">{{ a.vehicle }}</span></td>
                   <td>{{ a.customerName }} <span class="muted">{{ a.customerPhone }}</span></td>
                   <td>{{ serviceLabel(a.serviceType) }}</td>
                   <td><app-status-badge [status]="a.status" /></td>

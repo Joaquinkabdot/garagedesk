@@ -25,7 +25,8 @@ import { DeliveryNoteReviewComponent, LineAssignment } from './delivery-note-rev
       }
     </div>
 
-    <div class="grid two">
+    <!-- While a note is open the review table gets the full width and the history moves below. -->
+    <div class="grid" [class.two]="!note()">
       <div class="stack">
         @if (error()) { <div class="alert error" role="alert">{{ error() }}</div> }
         @if (note(); as n) {
