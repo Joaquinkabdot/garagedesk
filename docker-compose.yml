@@ -1,0 +1,44 @@
+# Local demo: PostgreSQL + Spring Boot API + Angular UI served by nginx.
+#   docker compose up --build   ->  http://localhost:8081  (admin@garagedesk.dev / garagedesk)
+# Set ANTHROPIC_API_KEY in your shell to read photos/PDFs with Claude; without it the offline parser is used.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: garagedesk
+      POSTGRES_USER: garagedesk
+      POSTGRES_PASSWORD: garagedesk
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U garagedesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GARAGEDESK_DB_URL: jdbc:postgresql://db:5432/garagedesk
+      GARAGEDESK_DB_USER: garagedesk
+      GARAGEDESK_DB_PASSWORD: garagedesk
+      # Development-only default. Use a long random value anywhere else.
+      GARAGEDESK_JWT_SECRET: ${GARAGEDESK_JWT_SECRET:-local-dev-only-secret-change-me-0123456789}
+      GARAGEDESK_DEMO_DATA: "true"
+      GARAGEDESK_CORS_ORIGINS: http://localhost:8081
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "8081:80"
+
+volumes:
+  db-data:
