@@ -28,7 +28,7 @@ jobs:
           cache: maven
       - name: Build and test (unit + integration against PostgreSQL in Docker)
         run: ./mvnw -B -ntp verify
-      - name: Test report
+      - name: Test report (fails if any test was skipped)
         if: always()
         run: |
           echo "### Backend tests" >> "$GITHUB_STEP_SUMMARY"
@@ -40,6 +40,8 @@ jobs:
               t += int(r.get("tests")); f += int(r.get("failures")); e += int(r.get("errors")); s += int(r.get("skipped"))
           print(f"{t} tests, {f} failures, {e} errors, {s} skipped")
           PY
+          # Integration tests skip themselves only outside CI; here every test must have run.
+          grep -q ' 0 skipped' "$GITHUB_STEP_SUMMARY" || { echo "::error::Some tests were skipped in CI"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -15,6 +15,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,9 +35,11 @@ import org.testcontainers.containers.PostgreSQLContainer;
  * Base class for API tests: the real application against PostgreSQL in a container, the clock
  * pinned to Monday 23 November 2026 08:00 in Madrid, and helpers to log in as each role.
  * The container is shared by every test class (singleton pattern), so tests create their own data.
+ * Without Docker (outside CI) these tests are skipped, see {@link DockerAvailableCondition}.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@ExtendWith(DockerAvailableCondition.class)
 @ActiveProfiles("test")
 @Import(IntegrationTest.TestBeans.class)
 public abstract class IntegrationTest {

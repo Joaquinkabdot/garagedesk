@@ -182,7 +182,7 @@ curl -s localhost:8080/api/delivery-notes \
 ## Tests
 
 ```bash
-cd backend && ./mvnw verify      # unit + integration (needs Docker for Testcontainers)
+cd backend && ./mvnw verify      # unit + integration (Testcontainers); without Docker the integration tests are skipped locally
 cd frontend && npm run test:ci   # Karma + Jasmine in headless Chrome
 ```
 
