@@ -19,6 +19,16 @@ GarageDesk covers the loop **book → work → invoice → restock**. Delivery-n
 
 > I built a production version of this OCR + LLM delivery-note flow for a real client. GarageDesk is a clean-room, open-source rebuild of the idea in Java/Spring + Angular.
 
+## Screenshots
+
+Captured from the real stack (`docker compose up`, demo data) by the [Screenshots workflow](.github/workflows/screenshots.yml).
+
+| Delivery-note review (offline parser, sample albarán) | Dashboard |
+|---|---|
+| ![Delivery-note review](docs/screenshots/delivery-note-review.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| **Invoice** | **Weekly schedule** |
+| ![Invoice](docs/screenshots/invoice.png) | ![Appointments](docs/screenshots/appointments.png) |
+
 ## Features
 
 | Area | What it does |
@@ -180,7 +190,7 @@ cd frontend && npm run test:ci   # Karma + Jasmine in headless Chrome
 - **Backend integration tests**: `@SpringBootTest` + MockMvc against a real PostgreSQL 16 started by **Testcontainers**, with the clock pinned. They cover auth and roles, problem details, eight concurrent bookings competing for three bays, six concurrent invoices that must get consecutive numbers, an invoice that fails on stock and must not burn a number, and the whole delivery-note flow from upload to stock.
 - **Frontend**: auth service, JWT interceptor (401 → logout, other errors kept), route guards, error messages, the invoice-total preview (same rounding rules as the server) and the delivery-note review component.
 
-TEST_RESULTS_PLACEHOLDER
+Results from the green CI run [46109512883](https://github.com/Joaquinkabdot/garagedesk/actions/runs/46109512883) (GitHub-hosted Ubuntu runner): **63 backend tests** (41 unit + 22 integration) and **19 frontend tests**, 0 failures. Locally (Windows 11), the 41 backend unit tests and the 19 frontend tests pass. The integration tests were not run locally because Docker could not start on that machine, so CI is where they are verified.
 
 ## Technical decisions
 
