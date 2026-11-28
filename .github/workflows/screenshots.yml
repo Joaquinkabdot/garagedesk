@@ -1,0 +1,38 @@
+name: Screenshots
+
+# Manually triggered: starts the real stack with demo data and captures the UI with Playwright.
+# The images in docs/screenshots come from this workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8080/actuator/health/readiness && break
+            sleep 5
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Capture
+        working-directory: docs/screenshots
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node capture.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots/*.png
+      - if: failure()
+        run: docker compose logs api | tail -100
